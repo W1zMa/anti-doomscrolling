@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заблокировано</title>
+  <link rel="icon" href="icons/icon48.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f6f4;
+      --fg: #1d1d1b;
+      --muted: #6b6b66;
+      --accent: #d9443a;
+      --btn-bg: #1d1d1b;
+      --btn-fg: #f6f6f4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161615;
+        --fg: #ededea;
+        --muted: #9a9a94;
+        --btn-bg: #ededea;
+        --btn-fg: #161615;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    main { max-width: 440px; text-align: center; }
+    .mark {
+      width: 72px; height: 72px; margin: 0 auto 28px;
+      border-radius: 50%;
+      border: 6px solid var(--accent);
+      position: relative;
+    }
+    .mark::after {
+      content: "";
+      position: absolute; left: 50%; top: 50%;
+      width: 6px; height: 72px;
+      background: var(--accent);
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; }
+    p { color: var(--muted); margin: 0 0 28px; }
+    button {
+      font: inherit; font-weight: 500;
+      padding: 10px 22px;
+      border: 0; border-radius: 8px;
+      background: var(--btn-bg); color: var(--btn-fg);
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.85; }
+    button[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true"></div>
+    <h1>Анти-думскролинг</h1>
+    <p>Shorts, TikTok и Reels отключены этим расширением.</p>
+    <button id="back" type="button">Назад</button>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>
